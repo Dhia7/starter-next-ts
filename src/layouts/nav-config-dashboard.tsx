@@ -74,7 +74,7 @@ export const navData: NavSectionProps['data'] = [
         icon: ICONS.user,
         children: [
           { title: 'Dashboard', path: paths.dashboard.root, icon: ICONS.dashboard },
-          { title: 'Profil', path: paths.dashboard.user.profile, icon: ICONS.user },
+          { title: 'Profil', path: paths.user.profile, icon: ICONS.user },
           { title: 'Mes opportunités', path: paths.dashboard.user.cards, icon: ICONS.job },
           { title: 'Messages', path: paths.dashboard.user.list, icon: ICONS.chat },
           { title: 'Compte', path: paths.dashboard.user.account, icon: ICONS.params, deepMatch: true },

@@ -11,6 +11,7 @@ const ROOTS = {
   AUTH: '/auth',
   AUTH_DEMO: '/auth-demo',
   DASHBOARD: '/dashboard',
+  USER: '/user',
 };
 
 // ----------------------------------------------------------------------
@@ -112,6 +113,8 @@ export const paths = {
       new: `${ROOTS.DASHBOARD}/user/new`,
       list: `${ROOTS.DASHBOARD}/user/list`,
       cards: `${ROOTS.DASHBOARD}/user/cards`,
+      // Kept for backwards compatibility with older dashboard URLs.
+      // Prefer `paths.user.profile` for the canonical profile route.
       profile: `${ROOTS.DASHBOARD}/user/profile`,
       account: `${ROOTS.DASHBOARD}/user/account`,
       edit: (id: string) => `${ROOTS.DASHBOARD}/user/${id}/edit`,
@@ -172,5 +175,10 @@ export const paths = {
         edit: `${ROOTS.DASHBOARD}/tour/${MOCK_ID}/edit`,
       },
     },
+  },
+  // USER
+  user: {
+    root: ROOTS.USER,
+    profile: `${ROOTS.USER}/profile`,
   },
 };

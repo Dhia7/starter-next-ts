@@ -9,6 +9,7 @@ import { useBoolean } from 'minimal-shared/hooks';
 
 import Box from '@mui/material/Box';
 import Alert from '@mui/material/Alert';
+import Button from '@mui/material/Button';
 import { useTheme } from '@mui/material/styles';
 import { iconButtonClasses } from '@mui/material/IconButton';
 
@@ -19,19 +20,20 @@ import { useSettingsContext } from 'src/components/settings';
 
 import { useMockedUser } from 'src/auth/hooks';
 
+import { paths } from 'src/routes/paths';
+import { RouterLink } from 'src/routes/components';
+
 import { NavMobile } from './nav-mobile';
 import { VerticalDivider } from './content';
 import { NavVertical } from './nav-vertical';
 import { NavHorizontal } from './nav-horizontal';
 import { _account } from '../nav-config-account';
 import { Searchbar } from '../components/searchbar';
-import { _workspaces } from '../nav-config-workspace';
 import { MenuButton } from '../components/menu-button';
 import { AccountDrawer } from '../components/account-drawer';
 import { SettingsButton } from '../components/settings-button';
 import { LanguagePopover } from '../components/language-popover';
 import { ContactsPopover } from '../components/contacts-popover';
-import { WorkspacesPopover } from '../components/workspaces-popover';
 import { navData as dashboardNavData } from '../nav-config-dashboard';
 import { dashboardLayoutVars, dashboardNavColorVars } from './css-vars';
 import { NotificationsDrawer } from '../components/notifications-drawer';
@@ -137,11 +139,37 @@ export function DashboardLayout({
             <VerticalDivider sx={{ [theme.breakpoints.up(layoutQuery)]: { display: 'flex' } }} />
           )}
 
-          {/** @slot Workspace popover */}
-          <WorkspacesPopover
-            data={_workspaces}
-            sx={{ ...(isNavHorizontal && { color: 'var(--layout-nav-text-primary-color)' }) }}
-          />
+          <Box
+            sx={{
+              gap: 0.5,
+              display: 'none',
+              alignItems: 'center',
+              [theme.breakpoints.up(layoutQuery)]: { display: 'flex' },
+            }}
+          >
+            {[
+              { label: 'Acceuil', href: paths.dashboard.root },
+              { label: 'Opportunités', href: paths.dashboard.user.cards },
+              { label: 'Talents', href: paths.dashboard.user.root },
+              { label: 'Cadidatures', href: paths.dashboard.job.root },
+            ].map((item) => (
+              <Button
+                key={item.label}
+                component={RouterLink}
+                href={item.href}
+                color="inherit"
+                variant="text"
+                sx={{
+                  px: 1,
+                  minWidth: 'auto',
+                  fontWeight: 600,
+                  textTransform: 'none',
+                }}
+              >
+                {item.label}
+              </Button>
+            ))}
+          </Box>
         </>
       ),
       rightArea: (
